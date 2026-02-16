@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { BrowserRouter as Router,Routes,Route } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import './App.css'
 import Home from './pages/Home/Home'
 import Login from './pages/Login/Login'
@@ -17,7 +17,10 @@ const routes=(
 )
 function App() {
   return (
-    <>{routes}</>
+    <>
+      {routes}
+      <SpeedInsights />
+    </>
   )
 }
 
