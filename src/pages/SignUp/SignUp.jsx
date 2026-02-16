@@ -44,7 +44,7 @@ function SignUp() {
       }
 
       if (response.data && response.data.accessToken) {
-        localStorage.setItem('token', response.data.accessToken);
+        localStorage.setItem('accessToken', response.data.accessToken);
         navigate('/dashboard'); // Redirect to dashboard after successful signup
       }
     } catch (error) {
