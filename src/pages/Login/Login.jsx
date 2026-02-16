@@ -43,6 +43,8 @@ function Login() {
       // Handle API error response
       if (error.response && error.response.data && error.response.data.message) {
         setError(error.response.data.message);
+      } else if (error.code === 'ECONNABORTED') {
+        setError('Login request timed out. Please try again in a few seconds.');
       } else {
         setError("An error occurred while logging in.");
       }

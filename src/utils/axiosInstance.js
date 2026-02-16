@@ -3,7 +3,7 @@ import { BASE_URl } from './constants'
 
 const axiosInstance=axios.create({
     baseURL:BASE_URl,
-    timeout:10000,
+    timeout:30000,
     headers:{
         "content-type": "application/json",
     }
@@ -13,9 +13,12 @@ const axiosInstance=axios.create({
 axiosInstance.interceptors.request.use(
     (config) => {
       const token = localStorage.getItem("accessToken");
-      if (token) {
+      const isPublicAuthRoute = ["/login", "/signup"].includes(config.url);
+
+      if (token && !isPublicAuthRoute) {
         config.headers.Authorization = `Bearer ${token}`;
       }
+
       return config;
     },
     (error) => {
